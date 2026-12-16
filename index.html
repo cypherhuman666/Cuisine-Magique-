@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cuisine Magique</title>
+  <meta name="description" content="Inventaire, recettes et cuisine guidée, hors ligne et sans compte.">
+  <meta name="theme-color" content="#14110f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <span class="logo">Cuisine Magique</span>
+    <span id="statut" class="statut" aria-live="polite"></span>
+  </header>
+  <div id="minuteurs" class="minuteurs" hidden aria-live="polite"></div>
+  <main id="vue"><p class="chargement">Chargement…</p></main>
+  <nav id="onglets" class="onglets" aria-label="Navigation principale" hidden></nav>
+  <dialog id="dlg"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="chargement">Cuisine Magique a besoin de JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
