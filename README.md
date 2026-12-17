@@ -6,7 +6,7 @@ Première version (**tranche 1, version web**) du [dossier de conception v2.1](#
 
 | Module | Contenu |
 |---|---|
-| **Inventaire** (M03) | Lots avec quantités et dates limites, mouvements append-only (utiliser, ajouter, perte), comptage physique, jeter un lot. Le solde est toujours calculé, jamais stocké. Stock jamais négatif. |
+| **Inventaire** (M03, M04) | **Photographier mon placard** : une ou plusieurs photos sont analysées par une IA en ligne (Claude, avec votre clé personnelle) ; l'app affiche la liste de ce qui est vu avec un niveau de confiance, vous corrigez, précisez les quantités et confirmez : rien n'entre en stock sans votre validation (RG-20). Les photos ne sont pas conservées. **Scanner un code-barres** : code-barres lu par la caméra, par photo ou saisi ; l'app propose un ingrédient avec un niveau de confiance et **rien n'entre en stock sans votre confirmation** (RG-20). Produits mémorisés après confirmation. Recherche en ligne facultative (Open Food Facts), uniquement sur clic explicite, avec le seul numéro envoyé. Lots avec quantités et dates limites, mouvements append-only (utiliser, ajouter, perte), comptage physique, jeter un lot. Le solde est toujours calculé, jamais stocké. Stock jamais négatif. |
 | **Recettes** (M05) | Brouillons, **versions figées** (immuables, avec empreinte SHA-256), **variantes**, sources, mise à l'échelle des portions, alertes d'allergènes selon les restrictions du foyer. |
 | **Cuisiner** (M06) | Pas-à-pas en gros caractères, minuteurs multiples avec alarme, écran maintenu allumé, reprise de session. La consommation du stock est **proposée puis validée** par vous, lot par lot (premier périmé, premier sorti). |
 | **Profil / foyer** (M01, M17) | Foyer, membres, restrictions (une préférence n'est jamais une allergie), sauvegarde et restauration par fichier, état du stockage, anonymisation, thème sombre/clair, taille de texte. |
@@ -28,7 +28,7 @@ Sans `npm run vendor`, l'application charge SQLite WebAssembly depuis un CDN ép
 ## Tests
 
 ```bash
-npm test           # 19 tests : règles de calcul + parcours complet sur une vraie base SQLite
+npm test           # 28 tests : règles de calcul + parcours complet sur une vraie base SQLite
 npm run test:e2e   # parcours de l'interface dans Chromium (nécessite : npx playwright install chromium)
 ```
 
@@ -62,6 +62,7 @@ js/moteur-sqljs.js  adaptateur navigateur (SQLite WebAssembly) — futur adaptat
 js/persistance.js   sérialisation IndexedDB après chaque transaction, stockage persistant
 js/rules.js         règles déterministes (unités, portions, checksum) sans dépendance
 js/data.js          transactions T-01 à T-11 du dossier et requêtes
+js/ia-photo.js      adaptateur IA externe (photos de placard), consentement et validation stricte des réponses
 js/vue-*.js         écrans ; js/app.js routage et événements
 data/ingredients-base.json   ingrédients courants (insérés au premier lancement, pas une migration)
 ```
@@ -79,7 +80,10 @@ Ce qui **ne l'est pas encore** :
 - **Chiffrement au repos : aucun** en version web. SQLCipher arrive avec la coque native (tranche 1b).
 - **Voix mains libres** : non implémentée dans cette version (dépend des navigateurs, à valider appareil par appareil).
 - Tests de coupure brutale (arrêt forcé pendant T-01, T-05, T-09), performances sur gros historiques, accessibilité complète (WCAG AA à auditer).
-- Pas d'IA, de reconnaissance photo, de studio, de synchronisation ni de communauté : tranches 2 à 5.
+- **Scan de code-barres** : la lecture par la caméra (API `BarcodeDetector`, Chrome Android) n'a pas pu être testée sur un vrai téléphone par mes soins ; la saisie du numéro, la proposition, la confirmation et le refus sont testés. La recherche Open Food Facts est testée avec une réponse simulée, pas avec le vrai service. Les allergènes d'un produit scanné restent « inconnus » (rien n'est repris d'une base externe).
+- **Photo de placard** : testée avec une réponse d'IA simulée (format de la requête, consentement, revue, confirmation, atomicité), **pas avec le vrai service Anthropic** : la qualité réelle de la reconnaissance sur vos étagères reste à constater. Les quantités estimées par l'IA sont des propositions à vérifier. Appel direct depuis le navigateur avec une clé personnelle stockée sur l'appareil (jamais dans le dépôt ni dans les sauvegardes) : fixez une limite de dépense sur votre compte Anthropic.
+- **IA sur le téléphone** (sans envoyer les photos) : pas encore ; faisabilité à mesurer (tranche 2, étape 2).
+- Pas d'IA locale, de laboratoire d'amélioration, de studio, de synchronisation ni de communauté : suite de la tranche 2 et tranches 3 à 5.
 
 Les écarts entre le visuel et le dossier suivent le chapitre 8 : onglets des tranches non livrées masqués, bandeau des restrictions, indicateur hors ligne/sauvegarde, thème clair.
 

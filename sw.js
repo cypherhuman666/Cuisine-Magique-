@@ -4,7 +4,7 @@ const VERSION = 'cm-v1';
 const COQUE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/data.js', 'js/db.js', 'js/demarrage.js', 'js/etat.js', 'js/moteur-sqljs.js', 'js/persistance.js',
-  'js/rules.js', 'js/ui.js', 'js/uuid.js', 'js/vue-cuisine.js', 'js/vue-inventaire.js', 'js/vue-profil.js', 'js/vue-recettes.js',
+  'js/ia-photo.js', 'js/reglages-ia.js', 'js/openfoodfacts.js', 'js/rules.js', 'js/ui.js', 'js/uuid.js', 'js/vue-cuisine.js', 'js/vue-inventaire.js', 'js/vue-profil.js', 'js/vue-recettes.js', 'js/vue-photo.js', 'js/vue-scan.js',
   'migrations/001_referentiels.sql', 'migrations/002_recettes.sql', 'migrations/003_inventaire.sql', 'migrations/004_cuisine.sql',
   'data/ingredients-base.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm',
